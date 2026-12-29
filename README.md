@@ -1,12 +1,23 @@
 # CRM Thumbnail Provider
 
-## ビルド
+Canonの動画ファイル（.CRM）のサムネイルを、エクスプローラーに表示します。
 
-Windows x64 と Visual Studio の C++ デスクトップ開発ツール、Windows SDK が必要です。
-x64 Native Tools Command Prompt から PowerShell を起動し、`./build.ps1` を実行してください。
-生成先は `build/CrmThumbNative.dll` です。配布用に利用する場合は DLL と install.ps1、uninstall.ps1、LICENSE を同じフォルダにまとめてください。
+[**Download / ダウンロード**](https://github.com/ytkm-lab/crm-thumbnail-provider/releases/latest) · [日本語](https://yutakemo-app.yutakemo.workers.dev/crm) · [English guide](https://yutakemo-app.yutakemo.workers.dev/en-crm)
 
-EOS R5 Mark II（および同形式の Cinema RAW Light / .CRM）ファイルに、Windows エクスプローラー用のサムネイル表示を追加するツールです。
+<img src="./preview.svg" width="580" alt="CRM Thumbnail Provider File Explorer example">
+
+*Illustration / エクスプローラーの表示例（模式図）*
+
+## Canon CRM thumbnails in Windows File Explorer
+
+Preview Canon RAW clips in a folder using the JPEG embedded in each supported .CRM file. Designed for EOS R5 Mark II footage.
+
+1. On Windows 10 or 11 x64, download CRM-Thumbnail-Provider-win64.zip from Assets.
+2. Extract the ZIP to a permanent folder. Save your work first because the installer restarts Explorer.
+3. Run install.ps1 from PowerShell in that folder. Keep the folder in place.
+4. Select Medium icons or Large icons in File Explorer. Run uninstall.ps1 to remove the extension.
+
+The extension registers for the current Windows user. It needs an embedded JPEG preview.
 
 ## できること
 
@@ -21,7 +32,7 @@ EOS R5 Mark II（および同形式の Cinema RAW Light / .CRM）ファイルに
 
 ## インストール
 
-1. このフォルダ（CrmThumbNative.dll が入っているフォルダ）を好きな場所に置きます。** インストール後の移動は不可**です（移動すると登録が無効になります）。
+1. このフォルダ（CrmThumbNative.dll が入っているフォルダ）を好きな場所に置きます。**インストール後の移動は不可**です（移動すると登録が無効になります）。
 2. PowerShell を開き、次のコマンドを実行します。
 
 ```powershell
@@ -31,16 +42,6 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 3. スクリプト完了時にエクスプローラーが自動再起動します。その後 .CRM ファイルのサムネイルが表示されます。
 
-反映されない場合：
-
-サムネイルが表示されない場合は、サムネイル キャッシュの残留が原因の可能性があります。次のコマンドでキャッシュを削除して再試行してください。
-
-```powershell
-Stop-Process -Name explorer -Force
-Remove-Item "$env:LOCALAPPDATA\Microsoft\Windows\Explorer\thumbcache_*.db" -Force -ErrorAction SilentlyContinue
-Start-Process explorer.exe
-```
-
 ## アンインストール
 
 ```powershell
@@ -49,23 +50,9 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 
 アンインストール後、エクスプローラーが再起動します。
 
-## ファイル構成
+## Build from source / ビルド
 
-| ファイル | 説明 |
-|---|---|
-| CrmThumbNative.dll | サムネイル プロバイダー本体 |
-| install.ps1 | 登録スクリプト（ユーザー単位） |
-| uninstall.ps1 | 登録の解除スクリプト |
-| CrmThumbNative.cpp | ソースコード（再ビルド用） |
-| LICENSE | MIT ライセンス |
-
-## 再ビルドする場合
-
-Visual Studio 2022（Desktop C++ ワークロード）の「開発者プロンプト for VS 2022」を開き、このフォルダで次のコマンドを実行します。
-
-```bat
-cl /EHsc /O2 /LD /DUNICODE /D_UNICODE CrmThumbNative.cpp /link gdiplus.lib ole32.lib user32.lib shell32.lib
-```
+Visual Studio 2022 の C++ デスクトップ開発ツールと Windows SDK が必要です。x64 Native Tools Command Prompt から PowerShell を開き、リポジトリ直下で `./build.ps1` を実行します。生成した `build/CrmThumbNative.dll` と両方のスクリプト、LICENSE を同じ配布フォルダーに入れてください。
 
 ## 既知の制限
 
