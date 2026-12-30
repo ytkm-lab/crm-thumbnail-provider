@@ -1,5 +1,7 @@
 # CRM Thumbnail Provider
 
+[ご要望・不具合報告 / Feedback & bug reports](https://yutakemo-app.yutakemo.workers.dev/support) · 非公開 / Private
+
 Canonの動画ファイル（.CRM）のサムネイルを、エクスプローラーに表示します。
 
 [**Download / ダウンロード**](https://github.com/ytkm-lab/crm-thumbnail-provider/releases/latest) · [日本語](https://yutakemo-app.yutakemo.workers.dev/crm) · [English guide](https://yutakemo-app.yutakemo.workers.dev/en-crm)
